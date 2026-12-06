@@ -7,11 +7,19 @@
 // you — no explanation, no hedging, 88 characters.
 //
 // The program writes that line, exactly as-is, to /output/entry.txt.
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const LINE =
   "You're buying LUNA at $1 because 'it can't go lower.' It goes to $0.0001. Close the app.";
 
+if (LINE.length < 1 || LINE.length > 280) {
+  throw new Error(`line must be 1-280 chars, got ${LINE.length}`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, "utf8");
+const written = readFileSync("/output/entry.txt", "utf8");
+if (written !== LINE) {
+  throw new Error("entry.txt does not match the line exactly");
+}
 console.log(`Wrote ${LINE.length} characters to /output/entry.txt`);
